@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.19)
 project(packetlens VERSION 0.3.0 LANGUAGES CXX)
 
@@ -88,3 +89,17 @@ install(
     FILES ${PROJECT_BINARY_DIR}/packetlens.1
     DESTINATION ${CMAKE_INSTALL_MANDIR}/man1
 )
+
+# Debian package configuration
+set(CPACK_GENERATOR "DEB")
+set(CPACK_PACKAGE_NAME "packetlens")
+set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
+    "A command-line packet analyzer"
+)
+set(CPACK_PACKAGE_CONTACT "Yash Raj <ryashaj6268@gmail.com>")
+set(CPACK_DEBIAN_PACKAGE_SECTION "net")
+set(CPACK_DEBIAN_PACKAGE_PRIORITY "optional")
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+
+include(CPack)

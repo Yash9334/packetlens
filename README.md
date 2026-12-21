@@ -26,6 +26,35 @@ The current version is `0.3.0`.
 
 Live capture requires root privileges or `CAP_NET_RAW`.
 
+## Install
+
+Build and install the Debian package on Ubuntu or Debian:
+
+```sh
+git clone --recurse-submodules https://github.com/ktrubilo9/packetlens.git
+cd packetlens
+
+cmake -S . -B build-deb \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+
+cmake --build build-deb --parallel
+cd build-deb
+cpack -G DEB
+
+sudo apt install ./packetlens-0.3.0-Linux.deb
+
+```
+
+Verify the installation:
+
+```sh
+packetlens --version
+man packetlens
+```
+
+Live packet capture requires root privileges or `CAP_NET_RAW`.
+
 ## Build
 
 ```sh
