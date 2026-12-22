@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -26,6 +27,11 @@ jobs:
           submodules: recursive
           persist-credentials: false
 
+      - name: Install packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev
+
       - name: Configure
         run: |
           cmake -S . -B build-deb \
@@ -42,12 +48,12 @@ jobs:
       - name: Check package contents
         working-directory: build-deb
         run: |
-          dpkg-deb -c packetlens-*.deb
-          ! dpkg-deb -c packetlens-*.deb | grep -Ei 'fmt|catch2'
+          dpkg-deb -c packetlens_*.deb
+          ! dpkg-deb -c packetlens_*.deb | grep -Ei 'fmt|catch2'
 
       - name: Install Debian package
         working-directory: build-deb
-        run: sudo apt-get install -y ./packetlens-*.deb
+        run: sudo apt-get install -y ./packetlens_*.deb
 
       - name: Verify installation
         run: |

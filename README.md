@@ -1,3 +1,4 @@
+
 # PacketLens
 
 A command-line packet sniffer for Linux, written in C++20. Captures traffic from
@@ -31,6 +32,9 @@ Live capture requires root privileges or `CAP_NET_RAW`.
 Build and install the Debian package on Ubuntu or Debian:
 
 ```sh
+sudo apt update
+sudo apt install -y cmake g++ dpkg-dev git
+
 git clone --recurse-submodules https://github.com/ktrubilo9/packetlens.git
 cd packetlens
 
@@ -42,8 +46,7 @@ cmake --build build-deb --parallel
 cd build-deb
 cpack -G DEB
 
-sudo apt install ./packetlens-0.3.0-Linux.deb
-
+sudo apt install ./packetlens_*.deb
 ```
 
 Verify the installation:
@@ -96,7 +99,7 @@ Output:
 Each line shows the UTC timestamp to microsecond precision, source and destination
 IPv4 addresses and ports, protocol, and UDP payload length in bytes.
 
-A TCP line shows the flags in square brackets: `F` FIN, `S` SYN, `R` RST, `P` PSH, `.` ACK
+A TCP line shows the flags in square brackets: `F` FIN, `S` SYN, `R` RST, `P` PSH
 and `U` URG, or `[none]`:
 
 ```text

@@ -97,7 +97,8 @@ set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
     "A command-line packet analyzer"
 )
-set(CPACK_PACKAGE_CONTACT "Yash Raj <ryashaj6268@gmail.com>")
+set(CPACK_PACKAGE_CONTACT "Konrad Trubiło <konradtrubilo.kt@gmail.com>")
+set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
 set(CPACK_DEBIAN_PACKAGE_SECTION "net")
 set(CPACK_DEBIAN_PACKAGE_PRIORITY "optional")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
